@@ -4,6 +4,7 @@ WORKDIR /srv
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 FROM base AS services
+RUN pip install --no-cache-dir langgraph-prebuilt==1.0.8
 COPY app/ .
 USER 65534
 CMD ["sh","-c","exec uvicorn ${MODULE}:app --host 0.0.0.0 --port 8000 --no-access-log"]

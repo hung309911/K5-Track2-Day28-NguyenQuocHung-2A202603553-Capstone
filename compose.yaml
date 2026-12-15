@@ -262,6 +262,7 @@ services:
       MODEL_KEY: ${RESEARCH_KEY}
   sandbox-runner:
     <<: *app
+    group_add: ["${DOCKER_GID:-0}"]
     networks: [sandbox-net, agents-net, obs-net]
     volumes: [/var/run/docker.sock:/var/run/docker.sock]
     environment:
