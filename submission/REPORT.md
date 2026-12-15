@@ -112,7 +112,7 @@ Trước các lượt trên, [lượt tích hợp ban đầu](../evidence/test-2
 
 Prometheus lấy mẫu mỗi 10 giây. Ngưỡng khả dụng là 99% khi đủ 10 lượt trong một giờ. Ngưỡng p95 là 20 giây khi đủ 5 lượt trong 5 phút. Nhịp Bronze giúp nhận biết gián đoạn khi không có dữ liệu mới. [Kết quả kiểm tra](../evidence/cp6-observability.txt) gồm tình trạng mục tiêu, rule, panel và span.
 
-Cảnh báo ScrapeDown theo dõi từng đích không truy cập được trong một phút. Khi thử nghiệm gián đoạn, script tự khởi động lại pipeline trong khối finally.
+[Thử nghiệm gián đoạn](../evidence/cp6-alert.txt) cho thấy ScrapeDown chuyển sang pending lúc 16:36:26 UTC, firing lúc 16:37:23 và resolved lúc 16:37:35 sau khi khởi động lại pipeline. Prometheus thu lại đủ 10 mục tiêu. Gold vẫn ở phiên bản 5.
 
 ![Dashboard 16 panel](grafana.png)
 
