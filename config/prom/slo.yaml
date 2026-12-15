@@ -10,8 +10,9 @@ groups:
       - alert: SlowAgent
         expr: day28:latency_p95_5m > 20 and sum(increase(day28_agent_chat_seconds_count[5m])) >= 5
       - alert: PipelineStalled
-        expr: (sum(increase(day28_pipeline_steps_total{step="bronze",outcome="ok"}[1m])) or vector(0)) == 0
-        for: 15m
+        expr: |
+          ((sum(increase(day28_pipeline_steps_total{step="bronze",outcome="ok"}[15m])) or vector(0)) == 0)
+          and on() (time() - min(process_start_time_seconds{job="prometheus"}) > 900)
       - alert: PipelineErrors
         expr: sum(increase(day28_pipeline_steps_total{outcome=~"error|failed"}[10m])) > 0
       - alert: ScrapeDown

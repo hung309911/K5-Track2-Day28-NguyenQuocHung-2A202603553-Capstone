@@ -1,0 +1,10 @@
+2026-12-15T16:31:03.290542+00:00 run eb21d54714db
+Prometheus {'agent-api': 'up', 'litellm': 'up', 'mcp-actions': 'up', 'mcp-data': 'up', 'mcp-knowledge': 'up', 'pipeline': 'up', 'prometheus': 'up', 'qdrant': 'up', 'research-agent': 'up', 'sandbox-runner': 'up'}
+SLO {'day28:availability_1h': 'ok', 'day28:latency_p95_5m': 'ok', 'LowAvailability': 'ok', 'SlowAgent': 'ok', 'PipelineStalled': 'ok', 'PipelineErrors': 'ok', 'ScrapeDown': 'ok'}
+Grafana 16 panels
+2026-12-15T16:32:14.901214+00:00 run 311948fbe965
+Prometheus {'agent-api': 'up', 'litellm': 'up', 'mcp-actions': 'up', 'mcp-data': 'up', 'mcp-knowledge': 'up', 'pipeline': 'up', 'prometheus': 'up', 'qdrant': 'up', 'research-agent': 'up', 'sandbox-runner': 'up'}
+SLO {'day28:availability_1h': 'ok', 'day28:latency_p95_5m': 'ok', 'LowAvailability': 'ok', 'SlowAgent': 'ok', 'PipelineStalled': 'ok', 'PipelineErrors': 'ok', 'ScrapeDown': 'ok'}
+Grafana 16 panels
+agent-chat analyst:18485890617e48b68314b4ff6f049282 7684d7f33ac54b5590a9121a2fb31565 ['TOOL read_crm', 'CHAT', 'litellm_request']
+LiteLLM cumulative USD {'AGENT': 0.00395225, 'RESEARCH': 0.001048, 'KNOWLEDGE': 0.0, 'PIPELINE': 0.0}

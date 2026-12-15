@@ -8,3 +8,19 @@ Qdrant docs 43
 embed length 384
 models ['llm', 'embed']
 spend {'AGENT': 0.0009972499999999999, 'RESEARCH': 0.0002545, 'KNOWLEDGE': 0.0, 'PIPELINE': 0.0}
+2026-12-15T16:30:40.848806+00:00 run eb21d54714db
+wal_level=logical, vector 1.0.0
+MinIO ['artifacts', 'lake', 'langfuse']
+Qdrant no key: 401
+LiteLLM I'm alive!
+Invalid LiteLLM key: 401
+embed dimensions 384
+llm 2 + 3 = 5. tokens 23
+2026-12-15T16:31:50.151052+00:00 run 311948fbe965
+wal_level=logical, vector 1.0.0
+MinIO ['artifacts', 'lake', 'langfuse']
+Qdrant no key: 401
+LiteLLM I'm alive!
+Invalid LiteLLM key: 401
+embed dimensions 384
+llm 2 + 3 bằng 5. tokens 23

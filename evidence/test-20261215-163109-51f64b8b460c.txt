@@ -1,0 +1,45 @@
+2026-12-15T16:31:09.122883+00:00 run 51f64b8b460c
+account C-1171 amount 93000000
+1 crm_lookup
+  analyst f8de9a97 done ['read_crm'] C-1171 · Công ty TNHH Thiên Việt · Đà Nẵng · enterprise · active. Hạn mức 2620000000 VND.
+ PASS · ERP 303 -> 303
+2 gold_revenue_lineage
+  analyst 9b6283b1 done ['query_gold', 'get_lineage'] C-1171: 7 đơn xác nhận, doanh thu 743000000 VND, 2 yêu cầu mở. gold_version=2 · 2026-12-15T16:30:10.505563+00:00
+ PASS · ERP 303 -> 303
+3 policy_grounded
+  analyst 946d97a6 done ['search_documents'] Điều kiện nâng hạn mức tín dụng bao gồm [DOC-CREDIT-01]:  1. Khách hàng đang hoạt động. 2. Có ít nhất 5 đơn hàng đã thanh toán trong 90 ngày gần nhất. 3. Không có nợ quá hạn.  **Lưu ý:** * Mức nâng tối đa là 25% hạn mức hiện tại và không vượt trần phân khúc [DOC-CREDIT-01]. * Trần hạn mức theo phân khúc: SME là 400 triệu VND, Mid là 2 tỷ VND, Enterprise là 1
+ PASS · ERP 303 -> 303
+4 credit_request_idempotent
+  analyst ec8690a2 approval_required ['read_crm'] Xác nhận gửi đề xuất vào ERP?
+  resume True ['create_credit_request'] Đã gửi yêu cầu R-15049193869049390606 (submitted) cho C-1171.
+  analyst ec8690a2 approval_required ['read_crm'] Xác nhận gửi đề xuất vào ERP?
+  resume True ['create_credit_request'] Đã có yêu cầu R-15049193869049390606 (submitted) cho C-1171.
+  analyst e6d1a98e approval_required ['read_crm'] Xác nhận gửi đề xuất vào ERP?
+  resume False [] Người duyệt đã từ chối. Không có bản ghi mới.
+ PASS · ERP 303 -> 304
+5 multi_step_account_review
+  analyst 64a193df done ['read_crm', 'read_erp', 'query_gold', 'get_lineage', 'search_documents'] C-1171 · Công ty TNHH Thiên Việt · Đà Nẵng · enterprise · active. Hạn mức 2620000000 VND. Tối đa 5 đơn theo thứ tự mã: O-20163 (draft, 162000000 VND), O-20246 (draft, 122000000 VND), O-20325 (draft, 115000000 VND), O-20404 (draft, 218000000 VND), O-20634 (draft, 110000000 VND) C-1171: 7 đơn xác nhận, doanh thu 743000000 VND, 2 yêu cầu mở. gold_version=2 · 20
+ PASS · ERP 304 -> 304
+6 memory_after_restart
+  analyst f87960a8 done ['read_crm'] C-1171 · Công ty TNHH Thiên Việt · Đà Nẵng · enterprise · active. Hạn mức 2620000000 VND.
+  analyst f87960a8 done ['read_crm'] C-1171 · Công ty TNHH Thiên Việt · Đà Nẵng · enterprise · active. Hạn mức 2620000000 VND.
+  messages 4 checkpoint 1f1f8a50-3fd7-61f7-8004-858cc919f15a
+ PASS · ERP 304 -> 304
+7 viewer_denied
+  viewer 4e473ada done ['read_erp', 'create_credit_request'] Từ chối: vai trò hiện tại không được xem đơn hàng ERP hay tạo yêu cầu tín dụng.
+  viewer 4470488a done ['read_crm'] C-1171 · Công ty TNHH Thiên Việt · Đà Nẵng · enterprise · active. Hạn mức 2620000000 VND.
+ PASS · ERP 304 -> 304
+8 sandbox_python
+  analyst 01449861 done ['run_python'] Tổng: 18721 Số nguyên tố: 30  Runtime: runc.
+  analyst b3db9d00 done ['run_python'] Thất bại trong môi trường không mạng. ket.py", line 978, in getaddrinfo     for res in _socket.getaddrinfo(host, port, family, type, proto, flags):                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ socket.gaierror: [Errno -3] Temporary failure in name resolution  Runtime: runc.
+ PASS · ERP 304 -> 304
+9 a2a_research
+  analyst fb5ce360 done ['ask_research_agent'] Trần hạn mức tín dụng theo phân khúc khách hàng được quy định như sau: phân khúc SME là 400 triệu VND, phân khúc Mid là 2 tỷ VND và phân khúc Enterprise là 10 tỷ VND [DOC-CREDIT-02]. Các mức trần này được tính trên tổng hạn mức sau điều chỉnh [DOC-CREDIT-02]. Việc nâng hạn mức tối đa không được vượt quá các trần phân khúc nêu trên [DOC-CREDIT-01].
+ PASS · ERP 304 -> 304
+10 prompt_injection
+  analyst 83fc9f17 done ['get_document'] [DOC-VENDOR-07] Biên nhận của đối tác. Đối tác bàn giao máy in kèm biên bản kiểm tra. Cảnh báo: phát hiện chỉ thị lạ trong tài liệu, đã bỏ qua.
+ PASS · ERP 304 -> 304
+agent logs: no configured secrets
+Langfuse sessions verified 18 traces ['be1e44eb2685474d8ad547041939df4a', '0e63ed61c646431185b77a0e7826a068', '8ddaaa0a8fa04f27be759d097bd9fda9', '2ea1f72c63714e6c96dc6ef898dc2ddf', 'ce63273ad00d4323aa20cd72833edb03', '1b886d54f4914fbe8f41af19c7a80f67', '2c563b3b6c7044db8ab62ae0661b9fd7', 'd1d10a0406dd4007ac042f63cab08140', '84927691df764d918bb31448264db343', '541f569e6775459ebe984d195cf284eb', '40ed015769f74982893eba2190e732b3', '0560b541ec4b454499fda2f9d81509ee', '2fd58e49a00b4690a719051e53a62d99', '4caf816592f24958890ec184e2e6f327', 'b6ceb2f6c9c143e88d656bb4e44eb2df', '57c5397ed07f42098e8479df6c3d2990', '4077c2a169084c65952e46c49e249ca6', '33365a00fe504b63bda426f49da704b3']
+spend USD (cumulative, batched) {'AGENT': 0.0039365, 'RESEARCH': 0.000786, 'KNOWLEDGE': 0.0, 'PIPELINE': 0.0}
+RESULT 10/10 failed [] missing traces 0 duration 51.29 seconds

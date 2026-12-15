@@ -1,0 +1,14 @@
+2026-12-15T16:30:49.949965+00:00 run eb21d54714db
+{'bronze/cdc': {'version': 2, 'rows': 2503}, 'bronze/documents': {'version': 0, 'rows': 1}, 'silver/accounts': {'version': 2, 'rows': 200}, 'silver/orders': {'version': 2, 'rows': 2000}, 'silver/credit_requests': {'version': 2, 'rows': 303}, 'silver/documents': {'version': 0, 'rows': 43}, 'gold/account_facts': {'version': 2, 'rows': 200}, 'gold/region_summary': {'version': 2, 'rows': 8}}
+publication {'state': {'versions': {'accounts': 2, 'orders': 2, 'credit_requests': 2}, 'source': 2}, 'gold_version': 2, 'region_version': 2, 'published_at': '2026-12-15T16:30:10.505563+00:00', 'source_version': 2, 'published_seconds': 1797352210.5055137, 'cdc_delay': 13.517513751983643}
+2026-12-15T16:30:10.551011+00:00 publish COMPLETE {'rowCount': 200}
+2026-12-15T16:30:10.324923+00:00 publish START {'rowCount': 0}
+2026-12-15T16:30:09.033586+00:00 gold COMPLETE {'rowCount': 200}
+Search ['Ai được phê duyệt hạn mức tín dụng?', 'Điều kiện nâng hạn mức', 'Trần hạn mức theo phân khúc']
+2026-12-15T16:32:01.268303+00:00 run 311948fbe965
+{'bronze/cdc': {'version': 2, 'rows': 2503}, 'bronze/documents': {'version': 0, 'rows': 1}, 'silver/accounts': {'version': 2, 'rows': 200}, 'silver/orders': {'version': 2, 'rows': 2000}, 'silver/credit_requests': {'version': 2, 'rows': 303}, 'silver/documents': {'version': 0, 'rows': 43}, 'gold/account_facts': {'version': 2, 'rows': 200}, 'gold/region_summary': {'version': 2, 'rows': 8}}
+publication {'state': {'versions': {'accounts': 2, 'orders': 2, 'credit_requests': 2}, 'source': 2}, 'gold_version': 2, 'region_version': 2, 'published_at': '2026-12-15T16:30:10.505563+00:00', 'source_version': 2, 'published_seconds': 1797352210.5055137, 'cdc_delay': 13.517513751983643}
+2026-12-15T16:32:02.502738+00:00 bronze COMPLETE {'rowCount': 1}
+2026-12-15T16:32:02.156615+00:00 bronze START {'rowCount': 0}
+2026-12-15T16:31:01.514666+00:00 bronze COMPLETE {'rowCount': 0}
+Search ['Ai được phê duyệt hạn mức tín dụng?', 'Điều kiện nâng hạn mức', 'Trần hạn mức theo phân khúc']

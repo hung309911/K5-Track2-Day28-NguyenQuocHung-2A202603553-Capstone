@@ -13,6 +13,7 @@ from typing import Annotated, TypedDict
 
 import httpx
 from fastapi import Depends, Header, HTTPException
+from fastapi.responses import FileResponse
 from langchain.agents import create_agent
 from langchain_core.tools import tool
 from langchain_openai import ChatOpenAI
@@ -28,6 +29,8 @@ from gateway import mcp_call
 
 app = basic("Trợ lý dữ liệu nội bộ")
 chats = Counter("day28_agent_chats", "Conversation turns", ["outcome"])
+for outcome in ("done", "approval_required", "error"):
+    chats.labels(outcome)
 latency = Histogram("day28_agent_chat_seconds", "Turn duration", buckets=(.2, .5, 1, 2, 5, 10, 20, 40, 80, 120))
 denied = Counter("day28_agent_tool_denied", "Policy denials", ["tool", "role"])
 model_failures = Counter("day28_agent_model_errors", "Model synthesis unavailable")
@@ -71,6 +74,11 @@ class State(TypedDict, total=False):
 
 def who(authorization: str = Header("")):
     return {**verify(authorization), "token": authorization[7:]}
+
+
+@app.get("/", include_in_schema=False)
+def home():
+    return FileResponse("/srv/index.html", headers={"Cache-Control": "no-store", "X-Frame-Options": "DENY"})
 
 
 @app.post("/auth/login")

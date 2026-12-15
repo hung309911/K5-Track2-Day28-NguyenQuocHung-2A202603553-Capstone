@@ -1,0 +1,11 @@
+2026-12-15T16:32:15.688653+00:00 run 16dbf8ae11f3
+before 3 quarantine 0 temporary account C-12831978641618
+bronze_to_silver|success|1
+cdc_to_bronze|success|1
+contract_check|failed|1
+publish|upstream_failed|0
+silver_to_gold|upstream_failed|0
+Gold unchanged 3 quarantine 1
+corrected {'account_id': 'C-12831978641618', 'display_name': 'Khách kiểm định', 'region': 'Huế', 'segment': 'sme', 'credit_vnd': 100000000, 'confirmed_orders': 0, 'confirmed_total_vnd': 0, 'open_requests': 0, 'gold_version': 4}
+  analyst 48dc6b55 done ['read_crm', 'query_gold', 'get_lineage'] C-12831978641618 · Khách kiểm định · Huế · sme · active. Hạn mức 100000000 VND. C-12831978641618: 0 đơn xác nhận, doanh thu 0 VND, 0 yêu cầu mở. gold_version=4 · 2026-12-15T16:34:10.731811+00:00
+deleted C-12831978641618 Gold version 5

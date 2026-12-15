@@ -38,6 +38,7 @@ x-langfuse: &lf
   networks: [obs-net, core-net]
   restart: unless-stopped
   environment:
+    HOSTNAME: 0.0.0.0
     DATABASE_URL: postgresql://langfuse:${LANGFUSE_DB_PASSWORD}@postgres/langfuse
     SALT: ${LANGFUSE_SALT}
     NEXTAUTH_SECRET: ${LANGFUSE_NEXTAUTH}

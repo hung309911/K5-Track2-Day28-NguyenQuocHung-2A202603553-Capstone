@@ -1,0 +1,50 @@
+2026-12-15T16:32:21.276012+00:00 run 311948fbe965
+29.1.3 x86_64 RAM bytes=8019378176 CPU=16
+
+agent-api Up 44 seconds (healthy)
+airflow Up 7 minutes (healthy)
+clickhouse Up 10 minutes (healthy)
+connect Up 10 minutes (healthy)
+grafana Up 6 minutes (healthy)
+kafka Up 11 minutes (healthy)
+langfuse-web Up 4 minutes (healthy)
+langfuse-worker Up 4 minutes (healthy)
+litellm Up 9 minutes (healthy)
+mcp-actions Up 6 minutes (healthy)
+mcp-data Up 6 minutes (healthy)
+mcp-knowledge Up 6 minutes (healthy)
+minio Up 11 minutes (healthy)
+pipeline Up 10 minutes (healthy)
+postgres Up 11 minutes (healthy)
+prometheus Up 6 minutes (healthy)
+qdrant Up 11 minutes (healthy)
+redis Up 10 minutes (healthy)
+research-agent Up 6 minutes (healthy)
+sandbox-runner Up 6 minutes (healthy)
+scheduler Up 6 minutes (healthy)
+vllm-embedding Up 11 minutes (healthy)
+
+vin-day28-check-agent-api-1 | 117.9MiB / 600MiB
+vin-day28-check-airflow-1 | 586.1MiB / 1.416GiB
+vin-day28-check-clickhouse-1 | 392.1MiB / 1.855GiB
+vin-day28-check-connect-1 | 307.9MiB / 1.172GiB
+vin-day28-check-grafana-1 | 273.9MiB / 512MiB
+vin-day28-check-kafka-1 | 237.4MiB / 1.074GiB
+vin-day28-check-langfuse-web-1 | 1013MiB / 2.246GiB
+vin-day28-check-langfuse-worker-1 | 406.8MiB / 1.074GiB
+vin-day28-check-litellm-1 | 621.3MiB / 1.807GiB
+vin-day28-check-mcp-actions-1 | 51.59MiB / 384MiB
+vin-day28-check-mcp-data-1 | 58.28MiB / 384MiB
+vin-day28-check-mcp-knowledge-1 | 58.5MiB / 384MiB
+vin-day28-check-minio-1 | 326.2MiB / 750MiB
+vin-day28-check-pipeline-1 | 306.8MiB / 1.514GiB
+vin-day28-check-postgres-1 | 157.1MiB / 1GiB
+vin-day28-check-prometheus-1 | 100.6MiB / 512MiB
+vin-day28-check-qdrant-1 | 92.77MiB / 768MiB
+vin-day28-check-redis-1 | 19.67MiB / 256MiB
+vin-day28-check-research-agent-1 | 58.43MiB / 384MiB
+vin-day28-check-sandbox-runner-1 | 40.34MiB / 384MiB
+vin-day28-check-scheduler-1 | 458.6MiB / 1.416GiB
+vin-day28-check-vllm-embedding-1 | 266.9MiB / 900MiB
+
+PASS: checkpoints verified. Run make test separately.
