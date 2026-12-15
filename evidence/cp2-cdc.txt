@@ -1,0 +1,9 @@
+2026-12-15T16:19:21.832133+00:00 run cd5eb7504437
+seed 28 sha256 a665b22d44019b5ea8b90043deb58593e45a6699879ca8d594f54a54d7ea0e88
+seed 28 sha256 a665b22d44019b5ea8b90043deb58593e45a6699879ca8d594f54a54d7ea0e88
+Debezium RUNNING ['RUNNING']
+Source accounts, orders, credit_requests 200|2000|301
+topics {'vin-source': {'topics': ['vin.crm.accounts', 'vin.erp.orders', 'vin.erp.credit_requests', '__debezium-heartbeat.vin']}}
+DAG runs day28_documents|success|1
+day28_cdc|success|7
+Silver / Gold {'bronze/cdc': {'version': 5, 'rows': 2505}, 'bronze/documents': {'version': 0, 'rows': 1}, 'silver/accounts': {'version': 5, 'rows': 200}, 'silver/orders': {'version': 5, 'rows': 2000}, 'silver/credit_requests': {'version': 5, 'rows': 301}, 'silver/documents': {'version': 0, 'rows': 43}, 'gold/account_facts': {'version': 4, 'rows': 200}, 'gold/region_summary': {'version': 4, 'rows': 8}}
