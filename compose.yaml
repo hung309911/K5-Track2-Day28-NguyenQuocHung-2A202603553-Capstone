@@ -67,7 +67,7 @@ x-langfuse: &lf
     LANGFUSE_INIT_USER_EMAIL: admin@example.org
     LANGFUSE_INIT_USER_PASSWORD: ${LANGFUSE_PASSWORD}
     LANGFUSE_INIT_USER_NAME: Analyst
-    NODE_OPTIONS: --max-old-space-size=768
+    NODE_OPTIONS: --max-old-space-size=1450
 services:
   postgres:
     image: pgvector/pgvector:pg16
@@ -310,18 +310,18 @@ services:
   langfuse-web:
     <<: *lf
     image: langfuse/langfuse:3.227.1
-    mem_limit: 1700m
+    mem_limit: 2300m
     ports: ["127.0.0.1:28109:3000"]
     healthcheck:
       <<: *health
-      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/api/public/health').then(r=>process.exit(r.ok?0:1))"]
+      test: ["CMD", "node", "-e", "fetch('http://'+require('os').hostname()+':3000/api/public/health').then(r=>process.exit(r.ok?0:1))"]
   langfuse-worker:
     <<: *lf
     image: langfuse/langfuse-worker:3.227.1
     mem_limit: 1100m
     healthcheck:
       <<: *health
-      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3030/api/health').then(r=>process.exit(r.ok?0:1))"]
+      test: ["CMD", "node", "-e", "fetch('http://'+require('os').hostname()+':3030/api/health').then(r=>process.exit(r.ok?0:1))"]
   prometheus:
     image: prom/prometheus:v3.5.0
     networks: [obs-net]
@@ -340,6 +340,11 @@ services:
     environment:
       GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_PASSWORD}
       GF_ANALYTICS_REPORTING_ENABLED: 'false'
+      GF_PLUGINS_PREINSTALL_DISABLED: 'true'
+      GF_DATABASE_WAL: 'true'
+      GF_DATABASE_MAX_OPEN_CONN: '8'
+      GF_DATABASE_QUERY_RETRIES: '5'
+      GF_DATABASE_TRANSACTION_RETRIES: '10'
       GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH: /etc/grafana/provisioning/day28.json
     healthcheck:
       <<: *health

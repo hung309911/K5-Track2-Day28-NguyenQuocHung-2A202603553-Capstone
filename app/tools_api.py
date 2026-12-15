@@ -108,8 +108,14 @@ def filters(category=None, doc_id=None):
 def search_documents(query: str, top_k: int = 4, category: str | None = None) -> dict:
     """Mọi vai trò. Tìm chính sách nội bộ bằng tiếng Việt, category credit khi hỏi hạn mức. Dẫn nguồn [id]."""
     result = qdrant("POST", "/points/query", {"query": embed([query])[0], "filter": filters(category),
-                                              "limit": max(1, min(10, top_k)), "with_payload": True})
-    return {"documents": [r["payload"] for r in result["points"]]}
+                                              "limit": 50, "with_payload": True})
+    # Xếp hạng lai sau khi Qdrant đã giới hạn vai trò. Ưu tiên từ khóa khớp tiêu đề.
+    terms = set(re.findall(r"\w+", query.casefold()))
+    def relevance(hit):
+        title = set(re.findall(r"\w+", hit["payload"]["title"].casefold()))
+        return hit["score"] + 2 * len(title & terms) / max(1, len(title | terms))
+    ranked = sorted(result["points"], key=relevance, reverse=True)
+    return {"documents": [r["payload"] for r in ranked[:max(1, min(10, top_k))]]}
 
 
 def get_document(doc_id: str) -> dict:

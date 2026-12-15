@@ -1,0 +1,10 @@
+2026-12-15T16:19:21.287782+00:00 run cd5eb7504437
+PostgreSQL 16.16 (Debian 16.16-1.pgdg13+1)
+logical
+vector
+LiteLLM health I'm alive!
+Qdrant no key -> 401 Must provide an API key or an Authorization bearer token
+Qdrant docs 43
+embed length 384
+models ['llm', 'embed']
+spend {'AGENT': 0.0009972499999999999, 'RESEARCH': 0.0002545, 'KNOWLEDGE': 0.0, 'PIPELINE': 0.0}

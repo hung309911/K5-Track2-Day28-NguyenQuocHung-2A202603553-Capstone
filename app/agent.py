@@ -314,7 +314,7 @@ async def route(state):
     if review or orders:
         rows = (await invoke("read_erp", {"account_id": account or None, "limit": 5}))["rows"]
         facts["orders"] = rows
-        lines.append("Đơn hàng gần nhất theo mã tra cứu: " + (", ".join(
+        lines.append("Tối đa 5 đơn theo thứ tự mã: " + (", ".join(
             f"{r['id']} ({r['status']}, {r['amount_vnd']} VND)" for r in rows) or "không có"))
     if gold or review:
         data = await invoke("query_gold", {"account_id": account} if account else {"view": "region_summary"})
