@@ -1,0 +1,11 @@
+<clickhouse>
+  <logger><level>warning</level></logger>
+  <max_server_memory_usage>1600000000</max_server_memory_usage>
+  <mark_cache_size>67108864</mark_cache_size>
+  <uncompressed_cache_size>33554432</uncompressed_cache_size>
+  <asynchronous_metric_log remove="1"/>
+  <trace_log remove="1"/>
+  <metric_log remove="1"/>
+  <text_log remove="1"/>
+  <processors_profile_log remove="1"/>
+</clickhouse>
