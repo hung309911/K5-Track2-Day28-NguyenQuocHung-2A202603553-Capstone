@@ -29,6 +29,8 @@ from gateway import mcp_call
 
 app = basic("Trợ lý dữ liệu nội bộ")
 chats = Counter("day28_agent_chats", "Conversation turns", ["outcome"])
+for outcome in ("done", "approval_required", "error"):
+    chats.labels(outcome)
 latency = Histogram("day28_agent_chat_seconds", "Turn duration", buckets=(.2, .5, 1, 2, 5, 10, 20, 40, 80, 120))
 denied = Counter("day28_agent_tool_denied", "Policy denials", ["tool", "role"])
 model_failures = Counter("day28_agent_model_errors", "Model synthesis unavailable")

@@ -65,6 +65,10 @@ def gauges(m):
 
 @app.on_event("startup")
 def init():
+    # Tạo chuỗi 0 ngay lúc khởi động để Prometheus tính được lần lỗi đầu tiên.
+    for name in functions:
+        for outcome in ("ok", "error"):
+            steps.labels(name, outcome)
     existing = {x["Name"] for x in s3.list_buckets()["Buckets"]}
     for bucket in {"lake", "langfuse", "artifacts"} - existing:
         s3.create_bucket(Bucket=bucket)

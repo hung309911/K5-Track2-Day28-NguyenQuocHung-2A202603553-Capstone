@@ -138,6 +138,8 @@ def up():
     wait_for(lambda: api(115, "/connectors/vin-source/status")["tasks"][0]["state"] == "RUNNING", "Debezium")
     start("redis clickhouse")
     start("langfuse-web")
+    wait_for(lambda: api(109, "/api/public/health", timeout=10)["status"].lower() == "ok",
+             "Langfuse qua cổng công bố", 120)
     start("langfuse-worker litellm")
     keys()
     run = "bootstrap-" + str(time.time_ns())
@@ -153,7 +155,7 @@ def up():
     start("prometheus grafana")
     wait_for(lambda: sum(t["health"] == "up" for t in api(106, "/api/v1/targets")["data"]["activeTargets"]) == 10,
              "10 mục tiêu Prometheus", 180)
-    print("Sẵn sàng tại http://127.0.0.1:28101/docs")
+    print("Sẵn sàng tại http://127.0.0.1:28101/")
 
 
 if __name__ == "__main__":
