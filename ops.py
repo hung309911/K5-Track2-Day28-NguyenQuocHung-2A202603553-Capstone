@@ -144,11 +144,15 @@ def up():
     for step in ["docs_bronze", "docs_silver", "docs_contract", "docs_embed"]:
         pipeline(step, run)
     wait_for(lambda: pipeline("bronze", run)["ready"], "snapshot", 360)
+    # Một topic có thể xuất hiện trước khi snapshot cuối cùng ghi xong.
+    wait_for(lambda: pipeline("bronze", run)["rows"] == 0, "hết lô CDC ban đầu", 360)
     for step in ["silver", "contract", "gold", "publish"]:
         pipeline(step, run)
     start("airflow")
     start("scheduler mcp-data mcp-actions mcp-knowledge research-agent sandbox-runner agent-api")
     start("prometheus grafana")
+    wait_for(lambda: sum(t["health"] == "up" for t in api(106, "/api/v1/targets")["data"]["activeTargets"]) == 10,
+             "10 mục tiêu Prometheus", 180)
     print("Sẵn sàng tại http://127.0.0.1:28101/docs")
 
 
