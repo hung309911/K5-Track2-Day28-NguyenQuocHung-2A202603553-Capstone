@@ -34,6 +34,10 @@ def init():
     if not Path(".llm.env").is_file():
         raise SystemExit("Hãy tạo .llm.env theo README trước khi chạy.")
     Path(".llm.env").chmod(0o600)
+    if "DOCKER_GID" not in read_env():
+        sock = Path("/var/run/docker.sock")
+        with ENV.open("a") as f:
+            f.write(f"DOCKER_GID={sock.stat().st_gid if sock.exists() else 0}\n")
     Path(".runtime").mkdir(exist_ok=True, mode=0o700)
     key = Path(".runtime/qdrant")
     key.write_text(read_env()["QDRANT_API_KEY"])
