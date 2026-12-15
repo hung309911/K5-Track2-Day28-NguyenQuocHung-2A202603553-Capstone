@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trợ lý dữ liệu · Day 28</title>
+<style>
+:root{font:16px/1.55 "Segoe UI",system-ui,sans-serif;color:#18372f;background:#f6f7f2;--green:#135842;--line:#d9e2d9}
+*{box-sizing:border-box}
+body{margin:0}
+header,main,footer{width:min(940px,94vw);margin:auto}
+header,.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+header{padding:20px 0;border-bottom:1px solid var(--line);justify-content:space-between}
+header strong{font-size:18px}
+mark{display:inline-grid;place-items:center;background:var(--green);color:white;border-radius:11px;width:40px;height:40px;margin-right:10px}
+a{color:var(--green);font-weight:600;text-underline-offset:4px}
+button,input,textarea,select{font:inherit;border-radius:10px;padding:11px 15px;border:1px solid #c6d5cd;background:white;color:inherit;max-width:100%}
+button{cursor:pointer;font-weight:600;transition:background .15s}
+button:hover{background:#e4efe6}
+button.primary{background:var(--green);color:white}
+button.primary:hover{background:#0a402f}
+:disabled{opacity:.58;cursor:wait}
+h1{font-size:clamp(28px,5vw,44px);line-height:1.15;letter-spacing:-.035em;margin:14px 0}
+p{margin:10px 0 20px}
+small,footer{color:#50695f;font-size:14px}
+small{display:block;margin:5px 0}
+.box{border:1px solid var(--line);border-radius:18px;background:white;padding:24px}
+#login{margin:9vh auto 4vh;max-width:540px;padding:34px}
+#login *:is(input,select,button){display:block;width:100%;margin:6px 0 18px}
+#room{margin:28px 0}
+#actions{justify-content:space-between}
+#messages{display:grid;gap:12px;margin:22px 0}
+article{white-space:pre-wrap;overflow-wrap:anywhere;width:fit-content;max-width:95%;background:white;border:1px solid var(--line);border-radius:16px 16px 16px 3px;padding:14px 18px}
+.mine{justify-self:end;color:white;background:var(--green);border-radius:16px 16px 3px 16px}
+article small{margin-top:12px;font-size:13px;white-space:normal}
+#samples{margin:15px 0}
+#samples button{font-size:14px;font-weight:500}
+#ask{display:flex;gap:12px;align-items:end}
+textarea{resize:vertical;flex:1;min-height:80px}
+#approve{background:#fff5db;border-color:#e1ca86;margin-bottom:12px}
+#proposal{white-space:pre-wrap}
+#notice{color:#963916;font-weight:600}
+footer{text-align:center;padding:18px 0 26px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><strong><mark>28</mark>Trợ lý dữ liệu nội bộ</strong><nav class="row"><a href="/docs">API</a><a href="http://127.0.0.1:28105" target="_blank" rel="noopener">Grafana</a><a href="http://127.0.0.1:28109" target="_blank" rel="noopener">Langfuse</a></nav></header>
+<main>
+<form id="login" class="box">
+<small>VINUNI AI20K &nbsp; / &nbsp; TRACK 2</small>
+<h1>Đăng nhập</h1>
+<p>Tra cứu khách hàng, doanh thu và chính sách tín dụng của nhà phân phối.</p>
+<label>Tài khoản<select id="role"><option>analyst</option><option>viewer</option><option>admin</option></select></label>
+<label>Mật khẩu<input id="password" type="password" required autocomplete="current-password"></label>
+<button class="primary">Vào hội thoại</button>
+<small>Dùng mật khẩu của vai trò tương ứng trong tệp .env trên máy chạy lab.</small>
+</form>
+<section id="room" hidden>
+<div class="row" id="actions"><strong id="identity"></strong><div class="row"><button id="new">Hội thoại mới</button><button id="exit">Đăng xuất</button></div></div>
+<h1>Bạn cần tra cứu gì?</h1>
+<div id="samples" class="row">
+<button>Rà soát khách C-1001 về hạn mức, đơn hàng, doanh thu và chính sách</button>
+<button>Điều kiện để nâng hạn mức là gì?</button>
+<button>Nhờ research agent tìm trần hạn mức theo phân khúc</button>
+<button>Tạo yêu cầu nâng hạn mức 10000000 VND cho C-1001, lý do mở chi nhánh</button>
+</div>
+<div id="messages" aria-live="polite"></div>
+<div id="approve" class="box" hidden>
+<strong>Xác nhận đề xuất</strong><p id="proposal"></p>
+<div class="row"><button id="yes" class="primary">Duyệt và gửi vào ERP</button><button id="no">Từ chối</button></div>
+</div>
+<form id="ask"><textarea id="question" placeholder="Nhập câu hỏi bằng tiếng Việt…" maxlength="4000" required></textarea><button class="primary">Gửi</button></form>
+</section>
+<p id="notice" role="status"></p>
+</main>
+<footer>Day 28 &nbsp; · &nbsp; Nguyễn Quốc Hưng &nbsp; · &nbsp; Dữ liệu mô phỏng</footer>
+<script>
+const el=id=>document.getElementById(id)
+let token='',thread='',waiting=false
+function controls(busy){
+ document.querySelectorAll('button').forEach(b=>b.disabled=busy||(waiting&&(b.id==='new'||b.closest('#samples'))))
+ el('ask').hidden=waiting
+ el('approve').hidden=!waiting
+ el('notice').textContent=busy?'Đang xử lý…':''
+}
+async function post(path,data){
+ const response=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})},body:JSON.stringify(data)})
+ const r=await response.json()
+ if(!response.ok)throw new Error(response.status===401?'Vui lòng kiểm tra thông tin đăng nhập hoặc đăng nhập lại.':typeof r.detail==='string'?r.detail:'Không thể hoàn tất yêu cầu.')
+ return r
+}
+el('login').onsubmit=async e=>{
+ e.preventDefault();controls(true)
+ try{
+  const r=await post('/auth/login',{username:el('role').value,password:el('password').value})
+  token=r.access_token;el('password').value=''
+  el('identity').textContent='Tài khoản · '+r.role
+  el('login').hidden=true;el('room').hidden=false
+  controls(false);el('question').focus()
+ }catch(err){controls(false);el('notice').textContent=err.message}
+}
+function bubble(text,mine=false){
+ const a=document.createElement('article')
+ a.textContent=text
+ if(mine)a.className='mine'
+ el('messages').append(a)
+ return a
+}
+async function submit(decision){
+ if(el('ask').querySelector('button').disabled)return
+ const q=el('question').value.trim()
+ if(decision===undefined&&!q)return
+ controls(true)
+ try{
+  const r=decision===undefined?await post('/chat',{message:q,...(thread?{thread_id:thread}:{})}):await post('/chat/resume',{thread_id:thread,approve:decision})
+  bubble(decision===undefined?q:decision?'Duyệt đề xuất':'Từ chối đề xuất',true)
+  el('question').value='';thread=r.thread_id
+  const a=bubble(r.answer),meta=document.createElement('small'),link=document.createElement('a')
+  meta.textContent=(r.tool_calls.join(' · ')||'Hội thoại')+'  /  '
+  link.textContent='Xem trace';link.href='http://127.0.0.1:28109/project/day28/traces/'+encodeURIComponent(r.trace_id);link.target='_blank';link.rel='noopener'
+  meta.append(link);a.append(meta)
+  waiting=r.status==='approval_required'
+  if(waiting){
+   const p=r.interrupt
+   el('proposal').textContent=p.account_id+' · '+p.requested_vnd.toLocaleString('vi-VN')+' VND\n'+p.reason
+  }
+  controls(false);window.scrollTo(0,document.body.scrollHeight)
+ }catch(err){controls(false);el('notice').textContent=err.message}
+}
+el('ask').onsubmit=e=>{e.preventDefault();submit()}
+el('question').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();submit()}}
+el('yes').onclick=()=>submit(true)
+el('no').onclick=()=>submit(false)
+el('exit').onclick=()=>location.reload()
+el('new').onclick=()=>{thread='';el('messages').replaceChildren();el('question').value='';el('question').focus()}
+el('samples').onclick=e=>{if(e.target.tagName==='BUTTON'){el('question').value=e.target.textContent;el('question').focus()}}
+</script>
+</body>
+</html>

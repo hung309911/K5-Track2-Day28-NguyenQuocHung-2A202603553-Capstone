@@ -13,6 +13,7 @@ from typing import Annotated, TypedDict
 
 import httpx
 from fastapi import Depends, Header, HTTPException
+from fastapi.responses import FileResponse
 from langchain.agents import create_agent
 from langchain_core.tools import tool
 from langchain_openai import ChatOpenAI
@@ -71,6 +72,11 @@ class State(TypedDict, total=False):
 
 def who(authorization: str = Header("")):
     return {**verify(authorization), "token": authorization[7:]}
+
+
+@app.get("/", include_in_schema=False)
+def home():
+    return FileResponse("/srv/index.html", headers={"Cache-Control": "no-store", "X-Frame-Options": "DENY"})
 
 
 @app.post("/auth/login")
