@@ -1,0 +1,36 @@
+apiVersion: v3.0.2
+kind: DataContract
+id: vin-day28-silver
+checks:
+  accounts:
+    - SELECT (count(*) = 0)::int FROM accounts
+    - SELECT count(*) - count(DISTINCT id) FROM accounts
+    - SELECT count(*) FROM accounts WHERE id IS NULL OR trim(id)=''
+    - SELECT count(*) FROM accounts WHERE trim(display_name)='' OR display_name IS NULL
+    - SELECT count(*) FROM accounts WHERE region IS NULL OR trim(region)=''
+    - SELECT count(*) FROM accounts WHERE status IS NULL OR status NOT IN ('active','paused','pending')
+    - SELECT count(*) FROM accounts WHERE segment IS NULL OR segment NOT IN ('sme','mid','enterprise')
+    - SELECT count(*) FROM accounts WHERE credit_vnd IS NULL OR credit_vnd<0
+    - SELECT count(*) FROM accounts WHERE credit_vnd > CASE segment WHEN 'sme' THEN 400000000 WHEN 'mid' THEN 2000000000 ELSE 10000000000 END
+  orders:
+    - SELECT (count(*) = 0)::int FROM orders
+    - SELECT count(*) - count(DISTINCT id) FROM orders
+    - SELECT count(*) FROM orders WHERE status IS NULL OR status NOT IN ('draft','confirmed','paid')
+    - SELECT count(*) FROM orders WHERE amount_vnd IS NULL OR amount_vnd<0
+    - SELECT count(*) FROM orders WHERE NOT EXISTS(SELECT 1 FROM accounts a WHERE a.id=orders.account_id)
+  credit_requests:
+    - SELECT (count(*) = 0)::int FROM credit_requests
+    - SELECT count(*) - count(DISTINCT id) FROM credit_requests
+    - SELECT count(*) FROM credit_requests WHERE requested_vnd IS NULL OR requested_vnd<=0
+    - SELECT count(*) FROM credit_requests WHERE status IS NULL OR status NOT IN ('submitted','approved','rejected')
+    - SELECT count(*) FROM credit_requests WHERE coalesce(trim(reason),'')=''
+    - SELECT count(*) FROM credit_requests WHERE NOT EXISTS(SELECT 1 FROM accounts a WHERE a.id=credit_requests.account_id)
+    - SELECT count(*) FROM credit_requests WHERE coalesce(trim(idempotency_key),'')=''
+  documents:
+    - SELECT (count(*) = 0)::int FROM documents
+    - SELECT count(*) - count(DISTINCT id) FROM documents
+    - SELECT count(*) FROM documents WHERE NOT regexp_full_match(coalesce(id,''),'DOC-[A-Z0-9]+-[0-9]+')
+    - SELECT count(*) FROM documents WHERE coalesce(trim(title),'')=''
+    - SELECT count(*) FROM documents WHERE coalesce(trim(content),'')=''
+    - SELECT count(*) FROM documents WHERE min_role IS NULL OR min_role NOT IN ('viewer','analyst','admin')
+    - SELECT count(*) FROM documents WHERE category IS NULL OR category NOT IN ('credit','order','data','ops','privacy','agent','vendor')
