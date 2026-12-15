@@ -2,7 +2,9 @@
 
 | Họ tên | MSSV | GitHub | Vai chính | Vai phụ |
 |---|---|---|---|---|
-| _(điền)_ | | | | |
+| Nguyễn Quốc Hưng | 2A202603553 | [hung309911](https://github.com/hung309911) | Nền tảng, dữ liệu, agent | Gateway, quan sát, kiểm thử và báo cáo |
+
+Bài làm cá nhân. Một thành viên kiêm nhiệm các vai. Không có review chéo giữa các thành viên.
 
 Vai gợi ý (nhóm 3 người gộp bớt, nhóm 6 người tách riêng):
 - **Platform**: compose, mạng, volume, healthcheck, `make up`, secret/env.
