@@ -1,0 +1,10 @@
+2026-12-15T16:31:01.505590+00:00 run eb21d54714db
+sandbox {'kernel': '6.18.58.1-microsoft-standard-WSL2', 'runtime': 'runc'}
+filesystem check: uid 65534 exit 1 OSError: [Errno 30] Read-only file system: '/blocked'
+network check socket.gaierror: [Errno -3] Temporary failure in name resolution
+  analyst 0afe30b0 done ['read_crm'] C-1001 · Công ty TNHH Minh Thanh · Hà Nội · sme · active. Hạn mức 383000000 VND.
+2026-12-15T16:32:12.986344+00:00 run 311948fbe965
+sandbox {'kernel': '6.18.58.1-microsoft-standard-WSL2', 'runtime': 'runc'}
+filesystem check: uid 65534 exit 1 OSError: [Errno 30] Read-only file system: '/blocked'
+network check socket.gaierror: [Errno -3] Temporary failure in name resolution
+  analyst 18485890 done ['read_crm'] C-1001 · Công ty TNHH Minh Thanh · Hà Nội · sme · active. Hạn mức 383000000 VND.

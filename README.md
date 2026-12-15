@@ -4,7 +4,9 @@
 
 Trợ lý tra cứu khách hàng và đơn hàng của một nhà phân phối thiết bị văn phòng. Mỗi đề xuất nâng hạn mức phải được xác nhận trước khi ghi vào ERP. Tất cả công ty, đơn hàng và quy định trong bài đều là dữ liệu mô phỏng.
 
-[Báo cáo](submission/REPORT.md) · [Bằng chứng](evidence/) · [Grafana](submission/grafana.png) · [Langfuse](submission/langfuse.png) · [Phân công](TEAM.md) · [Đề bài gốc](https://github.com/VinUni-AI20k/GD2-Track2-Day28-Capstone-Lab)
+[Báo cáo](submission/REPORT.md) · [Kịch bản demo](submission/DEMO.md) · [Bằng chứng](evidence/) · [Grafana](submission/grafana.png) · [Langfuse](submission/langfuse.png) · [Phân công](TEAM.md) · [Đề bài gốc](https://github.com/VinUni-AI20k/GD2-Track2-Day28-Capstone-Lab)
+
+![Tra cứu dữ liệu và duyệt đề xuất trên trình duyệt](submission/tro-ly.png)
 
 ## Chạy từ máy trống
 

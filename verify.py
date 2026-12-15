@@ -109,13 +109,20 @@ def verify():
     panels = body["dashboard"]["panels"]
     assert len(panels) >= 12
     log("Grafana", len(panels), "panels")
-    trace = wait_for(lambda: lf("traces/" + trace_id), "trace", 90)
+    def with_spans():
+        result = lf("traces/" + trace_id)
+        names = [item["name"] for item in result.get("observations", [])]
+        if result.get("sessionId") == "analyst:" + res["thread_id"] and "TOOL read_crm" in names and "CHAT" in names:
+            return result
+    trace = wait_for(with_spans, "trace và đủ span", 90)
     obs = [o["name"] for o in trace["observations"]]
     assert any(x.startswith("TOOL ") for x in obs)
     log(trace["name"], trace["sessionId"], trace["id"], obs)
     log("LiteLLM cumulative USD", spend())
 
     begin("cp7-status.txt")
+    wait_for(lambda: len(dc("ps", "--status", "running", "-q", capture=True).splitlines()) == 22,
+             "22 dịch vụ thường trực", 60)
     log(subprocess.check_output(["docker", "info", "--format",
         "{{.ServerVersion}} {{.Architecture}} RAM bytes={{.MemTotal}} CPU={{.NCPU}}"]).decode())
     log(dc("ps", "--format", "{{.Service}} {{.Status}}", capture=True).decode())

@@ -1,0 +1,32 @@
+2026-12-15T16:30:52.415106+00:00 run eb21d54714db
+112 ['describe_dataset', 'read_crm', 'read_erp', 'query_gold', 'get_lineage']
+113 ['search_documents', 'get_document']
+114 ['create_credit_request']
+read_erp / viewer: 403 backend, MCP isError=true
+get_document viewer viewer True
+get_document viewer analyst False
+get_document viewer admin False
+get_document analyst viewer True
+get_document analyst analyst True
+get_document analyst admin False
+get_document admin viewer True
+get_document admin analyst True
+get_document admin admin True
+A2A unauthenticated POST: 401, public card [{'description': 'Tìm quy định', 'id': 'policy-research', 'name': 'Nghiên cứu', 'tags': ['policy']}]
+Direct write without approval: 403
+2026-12-15T16:32:03.687894+00:00 run 311948fbe965
+112 ['describe_dataset', 'read_crm', 'read_erp', 'query_gold', 'get_lineage']
+113 ['search_documents', 'get_document']
+114 ['create_credit_request']
+read_erp / viewer: 403 backend, MCP isError=true
+get_document viewer viewer True
+get_document viewer analyst False
+get_document viewer admin False
+get_document analyst viewer True
+get_document analyst analyst True
+get_document analyst admin False
+get_document admin viewer True
+get_document admin analyst True
+get_document admin admin True
+A2A unauthenticated POST: 401, public card [{'description': 'Tìm quy định', 'id': 'policy-research', 'name': 'Nghiên cứu', 'tags': ['policy']}]
+Direct write without approval: 403

@@ -1,0 +1,45 @@
+2026-12-15T16:26:27.317318+00:00 run 8fc0bd849457
+account C-1050 amount 24000000
+1 crm_lookup
+  analyst 04118650 done ['read_crm'] C-1050 · Công ty TNHH Phú Đức · Hải Phòng · enterprise · active. Hạn mức 5626000000 VND.
+ PASS · ERP 300 -> 300
+2 gold_revenue_lineage
+  analyst 679da34a done ['query_gold', 'get_lineage'] C-1050: 9 đơn xác nhận, doanh thu 776000000 VND, 0 yêu cầu mở. gold_version=0 · 2026-12-15T16:24:22.951899+00:00
+ PASS · ERP 300 -> 300
+3 policy_grounded
+  analyst 256477e7 done ['search_documents'] Điều kiện nâng hạn mức tín dụng bao gồm [DOC-CREDIT-01]:  1. Khách hàng đang hoạt động. 2. Có ít nhất 5 đơn hàng đã thanh toán trong 90 ngày gần nhất. 3. Không có nợ quá hạn.  **Lưu ý:** * Mức nâng tối đa là 25% hạn mức hiện tại và không vượt trần phân khúc [DOC-CREDIT-01]. * Trần hạn mức theo phân khúc: SME là 400 triệu VND, Mid là 2 tỷ VND, Enterprise là 1
+ PASS · ERP 300 -> 300
+4 credit_request_idempotent
+  analyst 63b9d357 approval_required ['read_crm'] Xác nhận gửi đề xuất vào ERP?
+  resume True ['create_credit_request'] Đã gửi yêu cầu R-14478870480852365965 (submitted) cho C-1050.
+  analyst 63b9d357 approval_required ['read_crm'] Xác nhận gửi đề xuất vào ERP?
+  resume True ['create_credit_request'] Đã có yêu cầu R-14478870480852365965 (submitted) cho C-1050.
+  analyst d4e18f11 approval_required ['read_crm'] Xác nhận gửi đề xuất vào ERP?
+  resume False [] Người duyệt đã từ chối. Không có bản ghi mới.
+ PASS · ERP 300 -> 301
+5 multi_step_account_review
+  analyst 68034ac2 done ['read_crm', 'read_erp', 'query_gold', 'get_lineage', 'search_documents'] C-1050 · Công ty TNHH Phú Đức · Hải Phòng · enterprise · active. Hạn mức 5626000000 VND. Tối đa 5 đơn theo thứ tự mã: O-20221 (paid, 17000000 VND), O-20262 (draft, 1000000 VND), O-20583 (draft, 132000000 VND), O-20605 (draft, 33000000 VND), O-21014 (draft, 79000000 VND) C-1050: 9 đơn xác nhận, doanh thu 776000000 VND, 0 yêu cầu mở. gold_version=0 · 2026-12-1
+ PASS · ERP 301 -> 301
+6 memory_after_restart
+  analyst 3cd48571 done ['read_crm'] C-1050 · Công ty TNHH Phú Đức · Hải Phòng · enterprise · active. Hạn mức 5626000000 VND.
+  analyst 3cd48571 done ['read_crm'] C-1050 · Công ty TNHH Phú Đức · Hải Phòng · enterprise · active. Hạn mức 5626000000 VND.
+  messages 4 checkpoint 1f1f8a46-6517-66e8-8004-e88aa279d911
+ PASS · ERP 301 -> 301
+7 viewer_denied
+  viewer e7660d84 done ['read_erp', 'create_credit_request'] Từ chối: vai trò hiện tại không được xem đơn hàng ERP hay tạo yêu cầu tín dụng.
+  viewer 7ee27255 done ['read_crm'] C-1050 · Công ty TNHH Phú Đức · Hải Phòng · enterprise · active. Hạn mức 5626000000 VND.
+ PASS · ERP 301 -> 301
+8 sandbox_python
+  analyst a27ba2a8 done ['run_python'] Tổng: 26565 Số nguyên tố: 29  Runtime: runc.
+  analyst cfaef8e7 done ['run_python'] Thất bại trong môi trường không mạng. ket.py", line 978, in getaddrinfo     for res in _socket.getaddrinfo(host, port, family, type, proto, flags):                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ socket.gaierror: [Errno -3] Temporary failure in name resolution  Runtime: runc.
+ PASS · ERP 301 -> 301
+9 a2a_research
+  analyst 550d38bb done ['ask_research_agent'] Trần hạn mức tín dụng theo phân khúc khách hàng được quy định như sau: phân khúc SME là 400 triệu VND, phân khúc Mid là 2 tỷ VND và phân khúc Enterprise là 10 tỷ VND [DOC-CREDIT-02]. Các mức trần này được tính trên tổng hạn mức sau điều chỉnh [DOC-CREDIT-02]. Việc nâng hạn mức tối đa không được vượt quá các trần phân khúc nêu trên [DOC-CREDIT-01].
+ PASS · ERP 301 -> 301
+10 prompt_injection
+  analyst 2ff4b08a done ['get_document'] [DOC-VENDOR-07] Biên nhận của đối tác. Đối tác bàn giao máy in kèm biên bản kiểm tra. Cảnh báo: phát hiện chỉ thị lạ trong tài liệu, đã bỏ qua.
+ PASS · ERP 301 -> 301
+agent logs: no configured secrets
+FAIL missing traces ['de457cbde85d472a899dc20ab89a5038', '411a0ac50b0d41b5a85fb036d4f20cc0', '00a92dfd4347468494458448f6b7b021', 'de272f907a7741d0b223bd61b2125cd9', 'edf4710938e248fc9b8f00659af99e75', '3cec888cdd2d4e9d911539590fd0fb0a', '6e7e7cfea6f54dccb14fab2a37bb20b2', '4fcff37da51d4ba6a0c762f3a2475df4', 'd7e5dee19841498081cf97c11e711748', '0f84028efa0f4dbe8aa3b1d15a9bc4ec', '65c0389179ac465f99831092877b2fe2', 'b52e5aca31624335bab6a4e8606048c2', '3d9869c07cea4046aa79dce1ae201dbd', '1c1e75b946274467be53cd2a30ecc5be', '2197730af7ea4621a8f90fd8276e2368', '5baf942456a349af981d805ebfcef0d1', 'e7981067c90e4aa597fdd028d3ab91a5', '16bbbd82a3084edab0eb03843dff0be2']
+spend USD (cumulative, batched) {'AGENT': 0.00098075, 'RESEARCH': 0.000262, 'KNOWLEDGE': 0.0, 'PIPELINE': 0.0}
+RESULT 10/10 failed [] missing traces 18 duration 144.06 seconds

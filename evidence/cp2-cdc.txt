@@ -7,3 +7,22 @@ topics {'vin-source': {'topics': ['vin.crm.accounts', 'vin.erp.orders', 'vin.erp
 DAG runs day28_documents|success|1
 day28_cdc|success|7
 Silver / Gold {'bronze/cdc': {'version': 5, 'rows': 2505}, 'bronze/documents': {'version': 0, 'rows': 1}, 'silver/accounts': {'version': 5, 'rows': 200}, 'silver/orders': {'version': 5, 'rows': 2000}, 'silver/credit_requests': {'version': 5, 'rows': 301}, 'silver/documents': {'version': 0, 'rows': 43}, 'gold/account_facts': {'version': 4, 'rows': 200}, 'gold/region_summary': {'version': 4, 'rows': 8}}
+2026-12-15T16:30:47.237672+00:00 run eb21d54714db
+seed 28 sha256 x2 ['a665b22d44019b5ea8b90043deb58593e45a6699879ca8d594f54a54d7ea0e88', 'a665b22d44019b5ea8b90043deb58593e45a6699879ca8d594f54a54d7ea0e88']
+Debezium RUNNING {'vin-source': {'topics': ['vin.crm.accounts', 'vin.erp.orders', 'vin.erp.credit_requests', '__debezium-heartbeat.vin']}}
+Kafka offsets vin.crm.accounts:0:200
+vin.erp.credit_requests:0:303
+vin.erp.orders:0:2000
+Airflow day28_documents|success|2
+day28_cdc|success|5
+accounts,orders,requests 200|2000|303
+2026-12-15T16:31:58.534996+00:00 run 311948fbe965
+seed 28 sha256 x2 ['a665b22d44019b5ea8b90043deb58593e45a6699879ca8d594f54a54d7ea0e88', 'a665b22d44019b5ea8b90043deb58593e45a6699879ca8d594f54a54d7ea0e88']
+Debezium RUNNING {'vin-source': {'topics': ['vin.crm.accounts', 'vin.erp.orders', 'vin.erp.credit_requests', '__debezium-heartbeat.vin']}}
+Kafka offsets vin.crm.accounts:0:200
+vin.erp.credit_requests:0:304
+vin.erp.orders:0:2000
+Airflow day28_cdc|running|1
+day28_documents|success|2
+day28_cdc|success|6
+accounts,orders,requests 200|2000|304

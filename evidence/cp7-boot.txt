@@ -1,0 +1,38 @@
+make up / COMPOSE_PROJECT_NAME=vin-day28-check / new volumes, cached images and embedding files
+Tue Dec 15 16:19:53 UTC 2026
+DRIVER    VOLUME NAME
+Khởi động postgres kafka minio qdrant vllm-embedding
+ Container vin-day28-check-minio-1  Healthy
+ Container vin-day28-check-qdrant-1  Healthy
+ Container vin-day28-check-vllm-embedding-1  Healthy
+ Container vin-day28-check-postgres-1  Healthy
+ Container vin-day28-check-kafka-1  Healthy
+seed 28 sha256 a665b22d44019b5ea8b90043deb58593e45a6699879ca8d594f54a54d7ea0e88
+Khởi động connect pipeline
+ Container vin-day28-check-pipeline-1  Healthy
+ Container vin-day28-check-connect-1  Healthy
+Đã đăng ký vin-source.
+Khởi động redis clickhouse
+ Container vin-day28-check-redis-1  Healthy
+ Container vin-day28-check-clickhouse-1  Healthy
+Khởi động langfuse-web
+ Container vin-day28-check-langfuse-web-1  Healthy
+Khởi động langfuse-worker litellm
+ Container vin-day28-check-langfuse-worker-1  Healthy
+ Container vin-day28-check-litellm-1  Healthy
+Khởi động airflow
+ Container vin-day28-check-airflow-1  Healthy
+Khởi động scheduler mcp-data mcp-actions mcp-knowledge research-agent sandbox-runner agent-api
+ Container vin-day28-check-mcp-knowledge-1  Healthy
+ Container vin-day28-check-sandbox-runner-1  Healthy
+ Container vin-day28-check-mcp-actions-1  Healthy
+ Container vin-day28-check-research-agent-1  Healthy
+ Container vin-day28-check-mcp-data-1  Healthy
+ Container vin-day28-check-agent-api-1  Healthy
+ Container vin-day28-check-scheduler-1  Healthy
+Khởi động prometheus grafana
+ Container vin-day28-check-prometheus-1  Healthy
+ Container vin-day28-check-grafana-1  Healthy
+Sẵn sàng tại http://127.0.0.1:28101/docs
+real	6m33.293s
+Tue Dec 15 16:26:26 UTC 2026
