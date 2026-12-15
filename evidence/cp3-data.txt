@@ -1,0 +1,10 @@
+2026-12-15T16:11:19.051618+00:00 run 847fdf942141431aab729d0033a6d038
+initial {'bronze/cdc': {'version': 0, 'rows': 2500}, 'bronze/documents': {'version': 0, 'rows': 1}, 'silver/accounts': {'version': 0, 'rows': 200}, 'silver/orders': {'version': 0, 'rows': 2000}, 'silver/credit_requests': {'version': 0, 'rows': 300}, 'silver/documents': {'version': 0, 'rows': 43}, 'gold/account_facts': {'version': 0, 'rows': 200}, 'gold/region_summary': {'version': 0, 'rows': 8}}
+contract checks 21 published gold_version 1
+replay twice unchanged {'version': 1, 'rows': 2501}
+HTTP 422 {'detail': {'failed': [{'sql': "SELECT count(*) FROM accounts WHERE credit_vnd > CASE segment WHEN 'sme' THEN 400000000 WHEN 'mid' THEN 2000000000 ELSE 10000000000 END", 'invalid': 1}]}} blocked Gold, version unchanged 1
+contract checks 21 published gold_version 2
+corrected {'account_id': 'C-569081041953', 'display_name': 'Khách thử CDC', 'region': 'Hà Nội', 'segment': 'sme', 'credit_vnd': 90000000, 'confirmed_orders': 0, 'confirmed_total_vnd': 0, 'open_requests': 0, 'gold_version': 2}
+contract checks 21 published gold_version 3
+DELETE propagated to Gold (404) and serving (0)
+PASS
