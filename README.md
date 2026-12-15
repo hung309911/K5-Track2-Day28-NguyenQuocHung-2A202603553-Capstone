@@ -29,6 +29,8 @@ make status
 
 ## Demo một người
 
+Trên máy Windows đã cài riêng Ubuntu WSL tên `VinDay28` với Docker Engine bên trong, có thể nhấp đúp `MO-LAB.cmd` để khởi động và mở trình duyệt. `DUNG-LAB.cmd` dừng lab, giữ volume. Hai tệp này dành riêng cho cấu hình WSL đó. Trên máy khác dùng các lệnh Make ở trên.
+
 1. Mở [trợ lý](http://127.0.0.1:28101/). Chọn `analyst`, nhập giá trị `ANALYST_PASSWORD` trong `.env`. Mật khẩu của `viewer` và `admin` là `VIEWER_PASSWORD` và `ADMIN_PASSWORD`. Không chia sẻ tệp này.
 2. Chọn câu rà soát khách hàng và bấm **Gửi**. Đối chiếu doanh thu, phiên bản Gold và nguồn chính sách. Chọn **Xem trace** sau khi Langfuse đã nhận sự kiện.
 3. Chọn đề xuất nâng hạn mức, đọc lại mã khách, số tiền và lý do. Chọn **Từ chối** hoặc **Duyệt và gửi vào ERP**. Gửi lại cùng nội dung trong cùng hội thoại để kiểm tra mã phiếu.
